@@ -1,5 +1,5 @@
 import java.util.HashMap;
-public class Player{
+public class Player extends Creature {
     //variables
     private String firstName, lastName;
     private int hp, maxhp, ac, armor;
@@ -40,23 +40,11 @@ public class Player{
         maxhp = 90 + stats.get("str");
         hp = maxhp;
     }
-    public int getStat(String target){
-        return mods.get(target);
-    }
     public String getfirstName(){
         return firstName;
     }
     public String getlastName(){
         return lastName;
-    }
-    public double getHP() {
-        return hp;
-    }
-    public double getMaxHP() {
-        return maxhp;
-    }
-    public int ac() {
-        return ac;
     }
     public void printSheet() {
         System.out.println("Name: " + firstName + " " + lastName);
@@ -64,24 +52,5 @@ public class Player{
             System.out.println("Your " + variables[i] + " score is " + stats.get(variables[i]));
         }
     }
-    public void takeDamage(int attRoll, int dmg) {
-        System.out.println("You were attacked!");
-        if(attRoll < ac) {
-            System.out.println("Monstername" + " misses! You take no damage.");
-        }
-        else if(attRoll == ac) {
-            System.out.println("Monstername"  + "skims past you, but misses.");
-        }
-        else if(attRoll > ac) {
-            if(armor > 0) {
-                dmg -= armor;
-                hp -= dmg;
-                System.out.println("You take " + dmg + " damage. Your health is now " + hp + ".");
-                }
-            else{
-                hp -= dmg;
-                System.out.println("You take " + dmg + " damage. Your health is now " + hp + ".");
-                }
-            }
-        }
-    }
+}
+
