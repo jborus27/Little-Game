@@ -7,7 +7,7 @@ public class Testing {
     private Player p1;
     @Before
     public void makeCharacter() {
-    p1 = new Player("Josh Poo", 4, 5, 6, 7);
+    p1 = new Player("Josh Robinson", 4, 5, 6, 7);
     System.err.println("Character initialized.");
     }
     @Test
@@ -37,3 +37,4 @@ public class Testing {
         
     }
 }
+
